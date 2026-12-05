@@ -1,0 +1,92 @@
+.prose .table-of-contents {
+  margin: 30px 0 34px;
+  padding: 21px 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 56%, transparent);
+  font-family: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.prose .table-of-contents-title {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+.prose .table-of-contents :is(ul, ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.prose .table-of-contents :is(ul, ol) :is(ul, ol) {
+  margin: 2px 0 3px 10px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+.prose .table-of-contents li {
+  margin: 0;
+  padding: 0;
+}
+.prose .table-of-contents li > p {
+  margin: 0;
+}
+.prose .table-of-contents a,
+.prose .table-of-contents button {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    color 150ms var(--ease),
+    background-color 150ms var(--ease);
+}
+.prose .table-of-contents a:hover,
+.prose .table-of-contents button:hover {
+  background: var(--green-light);
+  color: var(--green);
+}
+.prose .table-of-contents a:focus-visible,
+.prose .table-of-contents button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.prose .table-of-contents-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.prose :is(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: 76px;
+}
+.prose :is(h1, h2, h3, h4, h5, h6)[id]:focus-visible {
+  outline: 1px solid var(--green);
+  outline-offset: 8px;
+  border-radius: 2px;
+}
+.tiptap-writing .table-of-contents.ProseMirror-selectednode {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .prose .table-of-contents {
+    padding: 17px 16px;
+    margin-block: 24px 28px;
+  }
+  .prose .table-of-contents a,
+  .prose .table-of-contents button {
+    padding-block: 10px;
+  }
+}

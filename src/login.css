@@ -1,0 +1,285 @@
+.login-page {
+  min-height: 100dvh;
+  padding: 38px 5vw 22px;
+  color: #f0f4e7;
+  display: flex;
+  flex-direction: column;
+}
+.login-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.login-header .brand {
+  --green: #dbe6cf;
+}
+.login-edition {
+  font-size: 9px;
+  letter-spacing: 2.3px;
+  opacity: 0.6;
+}
+.login-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  align-items: center;
+  gap: 9vw;
+  width: 100%;
+  max-width: 1150px;
+  margin: 55px auto 65px;
+}
+.login-poetry {
+  padding-bottom: 35px;
+}
+.login-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #dce6d2;
+}
+.login-eyebrow i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d3dfb6;
+  box-shadow: 0 0 14px #d3dfb655;
+}
+.login-poetry h1 {
+  font: 400 clamp(40px, 4.7vw, 68px)/1.65 var(--serif);
+  letter-spacing: 0.08em;
+  margin: 28px 0 34px;
+}
+.login-poetry p {
+  font: 400 34px/1.15 var(--english-serif);
+  color: #d7e0c7;
+  letter-spacing: -0.3px;
+}
+.login-poetry p em {
+  font-weight: 300;
+}
+.login-caption {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d2dfc9a8;
+  margin-top: 25px;
+}
+.login-card {
+  background: #f5f8f2f2;
+  color: #304a40;
+  border: 1px solid #fff9;
+  border-radius: 14px;
+  padding: 34px 40px 28px;
+  box-shadow:
+    0 24px 90px #061e2433,
+    inset 0 1px #fff;
+  backdrop-filter: blur(24px);
+}
+.login-card-overline {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #829187;
+  border-bottom: 1px solid #d4ded5;
+  padding-bottom: 22px;
+}
+.login-card-overline > span {
+  letter-spacing: 1px;
+}
+.login-welcome {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #7c9182;
+  margin-top: 38px;
+}
+.login-card h2 {
+  font: 500 34px/1.5 var(--serif);
+  letter-spacing: 2px;
+  margin-top: 9px;
+}
+.login-intro {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: #7c897e;
+  margin: 12px 0 35px;
+}
+.login-card label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  margin: 24px 0 10px;
+}
+.login-card label span {
+  font-size: 7px;
+  letter-spacing: 1.5px;
+  color: #8c9a8f;
+}
+.login-card input {
+  border: 1px solid #cfdbd1;
+  background: #ffffff80;
+  border-radius: 6px;
+  min-width: 0;
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  font-size: 12px;
+  color: #304a40;
+  outline-offset: 3px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.login-card input::placeholder {
+  color: #9aa69b;
+  font-size: 11px;
+}
+.login-card input:focus {
+  border-color: #739682;
+  box-shadow: 0 0 0 3px #73968218;
+  outline: none;
+}
+.login-password {
+  position: relative;
+}
+.login-password input {
+  padding-right: 48px;
+}
+.login-password button {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  --ink: #819286;
+  --soft: #dfe7df;
+}
+.login-error {
+  min-height: 35px;
+  padding-top: 10px;
+  color: #a34d44;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.login-submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between !important;
+  width: 100%;
+  height: 47px;
+  padding: 0 19px;
+  background: #315747;
+  color: #f6f8ee;
+  border-radius: 6px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.login-submit:hover {
+  background: #254936;
+  box-shadow: 0 5px 15px #25493620;
+}
+.login-submit svg {
+  transition: transform 0.25s var(--ease);
+}
+.login-submit:hover svg:not(.login-spinner) {
+  transform: translateX(3px);
+}
+.login-private {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 26px;
+  color: #8c9a8c;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+.login-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #d6e2cc9e;
+}
+.login-footer span:nth-child(2) {
+  font: italic 19px var(--english-serif);
+  letter-spacing: 0.5px;
+}
+.login-spinner {
+  animation: login-spin 1s linear infinite;
+}
+@keyframes login-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 1000px) {
+  .login-layout {
+    gap: 5vw;
+    grid-template-columns: 1fr 400px;
+  }
+  .login-card {
+    padding-inline: 30px;
+  }
+  .login-poetry h1 {
+    font-size: 42px;
+  }
+}
+@media (max-width: 720px) {
+  .login-page {
+    padding: 24px 22px;
+  }
+  .login-edition {
+    display: none;
+  }
+  .login-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin: 42px auto;
+    max-width: 420px;
+  }
+  .login-poetry {
+    width: 100%;
+    padding: 0;
+  }
+  .login-poetry h1 {
+    font-size: 32px;
+    line-height: 1.55;
+    margin: 18px 0 0;
+  }
+  .login-poetry h1 br {
+    display: none;
+  }
+  .login-poetry p,
+  .login-caption {
+    display: none;
+  }
+  .login-eyebrow {
+    font-size: 9px;
+  }
+  .login-card {
+    width: 100%;
+    padding: 26px;
+  }
+  .login-welcome {
+    margin-top: 27px;
+  }
+  .login-intro {
+    margin-bottom: 27px;
+  }
+  .login-footer > span:last-child {
+    display: none;
+  }
+  .login-footer span:nth-child(2) {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-spinner {
+    animation: none;
+  }
+}

@@ -1,0 +1,246 @@
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  width: 100dvw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f1f6f2;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.image-lightbox::backdrop {
+  background: rgb(9 20 19 / 89%);
+  backdrop-filter: blur(12px);
+  animation: image-lightbox-backdrop-in 200ms ease-out;
+}
+
+.image-lightbox__toolbar {
+  position: absolute;
+  z-index: 1;
+  inset: max(16px, env(safe-area-inset-top)) 24px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.image-lightbox__caption {
+  min-width: 0;
+  margin: 0;
+  color: rgb(241 246 242 / 76%);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.015em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.image-lightbox__tools {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.image-lightbox .image-alignment-controls {
+  --image-align-background: rgb(242 250 245 / 8%);
+  --image-align-color: rgb(241 246 242 / 72%);
+  --image-align-outline: rgb(242 250 245 / 9%);
+  --image-align-hover: rgb(242 250 245 / 9%);
+  --image-align-active: rgb(206 238 221 / 18%);
+  --image-align-active-color: #e3f7eb;
+  --image-align-focus: #cfeddc;
+}
+
+.image-lightbox__actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 3px;
+  border-radius: 30px;
+  background: rgb(242 250 245 / 8%);
+  box-shadow:
+    inset 0 0 0 1px rgb(242 250 245 / 9%),
+    0 4px 24px rgb(0 0 0 / 10%);
+  pointer-events: auto;
+}
+
+.image-lightbox__actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    background-color 180ms,
+    opacity 180ms,
+    transform 180ms;
+}
+
+.image-lightbox__actions .image-lightbox__close {
+  padding: 0;
+}
+
+.image-lightbox__actions button:hover {
+  background: rgb(242 250 245 / 10%);
+}
+
+.image-lightbox__actions button:active {
+  transform: scale(0.96);
+}
+
+.image-lightbox__actions button:focus-visible {
+  outline: 2px solid #cfeddc;
+  outline-offset: 2px;
+}
+
+.image-lightbox__actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.image-lightbox__divider {
+  width: 1px;
+  height: 18px;
+  background: rgb(242 250 245 / 15%);
+}
+
+.image-lightbox__viewport {
+  position: absolute;
+  inset: calc(max(16px, env(safe-area-inset-top)) + 68px) 24px
+    max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgb(241 246 242 / 25%) transparent;
+}
+
+.image-lightbox .image-lightbox__image {
+  display: block;
+  flex-shrink: 0;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  border-radius: 5px;
+  object-fit: contain;
+  opacity: 0;
+  box-shadow: 0 12px 56px rgb(0 0 0 / 16%);
+  cursor: zoom-in;
+}
+
+.image-lightbox .image-lightbox__image.is-loaded {
+  opacity: 1;
+  animation: image-lightbox-image-in 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.image-lightbox.is-zoomed .image-lightbox__viewport {
+  display: block;
+}
+
+.image-lightbox__viewport:focus-visible {
+  outline: 1px solid rgb(207 237 220 / 45%);
+  outline-offset: 4px;
+}
+
+.image-lightbox.is-zoomed .image-lightbox__image {
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+  cursor: zoom-out;
+  animation: none;
+}
+
+.image-lightbox__status {
+  position: absolute;
+  margin: 0;
+  color: rgb(241 246 242 / 78%);
+  font-size: 14px;
+}
+
+@keyframes image-lightbox-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes image-lightbox-image-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .image-lightbox__toolbar {
+    right: 12px;
+    left: 16px;
+    gap: 12px;
+  }
+
+  .image-lightbox__viewport {
+    right: 12px;
+    left: 12px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .image-lightbox__actions button {
+    padding: 0 12px;
+  }
+
+  .image-lightbox.has-alignment .image-lightbox__toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .image-lightbox.has-alignment .image-lightbox__tools {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .image-lightbox.has-alignment .image-lightbox__viewport {
+    top: calc(max(16px, env(safe-area-inset-top)) + 96px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-lightbox::backdrop,
+  .image-lightbox .image-lightbox__image.is-loaded {
+    animation: none;
+  }
+
+  .image-lightbox__actions button {
+    transition: none;
+  }
+}

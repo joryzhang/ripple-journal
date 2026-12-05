@@ -1,0 +1,6 @@
+node_modules
+dist
+public/fonts
+package-lock.json
+test-results
+playwright-report

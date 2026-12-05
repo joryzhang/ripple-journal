@@ -1,0 +1,320 @@
+.cover-crop-editor {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 80%, var(--paper));
+  color: var(--ink);
+}
+
+.cover-crop-header,
+.cover-crop-header > div,
+.cover-crop-zoom-heading,
+.cover-crop-footer,
+.cover-crop-actions,
+.cover-crop-reset {
+  display: flex;
+  align-items: center;
+}
+
+.cover-crop-header {
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+
+.cover-crop-header > div {
+  gap: 8px;
+  color: var(--green);
+}
+
+.cover-crop-header h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.cover-crop-ratio {
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cover-crop-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.cover-crop-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.cover-crop-viewport[aria-disabled='true'] {
+  cursor: default;
+}
+
+.cover-crop-viewport:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+.cover-crop-viewport .cover-crop-image {
+  position: absolute;
+  display: block;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  pointer-events: none;
+  transition: none;
+  -webkit-user-drag: none;
+}
+
+.cover-crop-grid,
+.cover-crop-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cover-crop-grid {
+  opacity: 0.5;
+}
+
+.cover-crop-grid i {
+  position: absolute;
+  display: block;
+  background: #ffffff65;
+  box-shadow: 0 0 1px #00000060;
+}
+
+.cover-crop-grid i:nth-child(1),
+.cover-crop-grid i:nth-child(2) {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.cover-crop-grid i:nth-child(1) {
+  left: 33.333333%;
+}
+
+.cover-crop-grid i:nth-child(2) {
+  right: 33.333333%;
+}
+
+.cover-crop-grid i:nth-child(3),
+.cover-crop-grid i:nth-child(4) {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.cover-crop-grid i:nth-child(3) {
+  top: 33.333333%;
+}
+
+.cover-crop-grid i:nth-child(4) {
+  bottom: 33.333333%;
+}
+
+.cover-crop-frame {
+  border: 1px solid #ffffff60;
+  border-radius: inherit;
+}
+
+.cover-crop-viewport:is(:focus-visible, .is-dragging) .cover-crop-grid {
+  opacity: 1;
+}
+
+.cover-crop-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.cover-crop-instructions {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 11px 0 16px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.cover-crop-instructions > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cover-crop-zoom-heading {
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.cover-crop-zoom-heading output {
+  min-width: 36px;
+  color: var(--green);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.cover-crop-zoom {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.cover-crop-zoom > button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--green);
+  background: var(--paper);
+}
+
+.cover-crop-zoom > input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.cover-crop-footer {
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.cover-crop-reset {
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.cover-crop-actions {
+  gap: 7px;
+}
+
+.cover-crop-actions > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.cover-crop-cancel {
+  color: var(--muted);
+}
+
+.cover-crop-actions > .cover-crop-apply {
+  color: var(--surface);
+  background: var(--green);
+}
+
+.cover-crop-editor button {
+  transition:
+    background-color 140ms,
+    color 140ms;
+}
+
+.cover-crop-editor button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--green) 10%, var(--paper));
+  color: var(--green);
+}
+
+.cover-crop-editor .cover-crop-apply:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--green) 85%, var(--ink));
+  color: var(--surface);
+}
+
+.cover-crop-editor button:focus-visible,
+.cover-crop-editor input:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.cover-crop-editor button:disabled,
+.cover-crop-editor input:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.cover-crop-error {
+  margin: 10px 0 0;
+  color: #ae674f;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+@media (max-width: 420px) {
+  .cover-crop-editor {
+    padding: 11px;
+  }
+
+  .cover-crop-header {
+    margin-bottom: 11px;
+  }
+
+  .cover-crop-instructions {
+    font-size: 9px;
+  }
+
+  .cover-crop-keyboard-hint {
+    display: none;
+  }
+
+  .cover-crop-actions {
+    gap: 3px;
+  }
+
+  .cover-crop-actions > button {
+    padding-inline: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-crop-editor button {
+    transition: none;
+  }
+}

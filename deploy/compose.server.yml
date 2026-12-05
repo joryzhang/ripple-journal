@@ -1,0 +1,146 @@
+name: ripple-blog
+services:
+  blog:
+    image: node:22-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402
+    container_name: ripple-blog
+    restart: unless-stopped
+    user: '1000:1000'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    pids_limit: 64
+    working_dir: /app
+    command: ['node', 'server/start.mjs']
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      SITE_ROOT: /var/www/ripple/current
+      ACCOUNT_FILE: /run/secrets/account.json
+      APP_ORIGIN: https://editor.example.org
+      PUBLIC_ORIGIN: https://reader.example.org
+      ADDITIONAL_ORIGINS: https://192.0.2.80
+      TRUST_PROXY: 'true'
+      MUSIC_SESSION_FILE: /var/lib/ripple-music/session.json
+      POSTS_FILE: /var/lib/ripple-posts/posts.json
+      VIEWS_FILE: /var/lib/ripple-posts/views.json
+      MEMBER_SERVICE_URL: http://public-music:3000
+      MEMBER_ADMIN_KEY_FILE: /run/secrets/member-admin.key
+    volumes:
+      - /var/www/ripple:/var/www/ripple:ro
+      - ./app-current:/app:ro
+      - /var/lib/ripple-auth/account.json:/run/secrets/account.json:ro
+      - /var/lib/ripple-music:/var/lib/ripple-music:rw
+      - /var/lib/ripple-posts:/var/lib/ripple-posts:rw
+      - /var/lib/ripple-member-admin/key:/run/secrets/member-admin.key:ro
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+    networks: [dokploy-network]
+    labels:
+      traefik.enable: 'true'
+      traefik.docker.network: dokploy-network
+      traefik.http.routers.ripple-blog.rule: 'Host(`192.0.2.80`)'
+      traefik.http.routers.ripple-blog.entrypoints: web
+      traefik.http.routers.ripple-blog.middlewares: ripple-https
+      traefik.http.routers.ripple-blog.service: ripple-blog
+      traefik.http.middlewares.ripple-https.redirectscheme.scheme: https
+      traefik.http.middlewares.ripple-https.redirectscheme.permanent: 'true'
+      traefik.http.routers.ripple-blog-secure.rule: 'Host(`192.0.2.80`)'
+      traefik.http.routers.ripple-blog-secure.entrypoints: websecure
+      traefik.http.routers.ripple-blog-secure.tls: 'true'
+      traefik.http.routers.ripple-blog-secure.service: ripple-blog
+      traefik.http.routers.ripple-blog-secure.middlewares: ripple-compress,ripple-transport
+      traefik.http.routers.ripple-domain.rule: 'Host(`editor.example.org`)'
+      traefik.http.routers.ripple-domain.entrypoints: web
+      traefik.http.routers.ripple-domain.middlewares: ripple-https
+      traefik.http.routers.ripple-domain.service: ripple-blog
+      traefik.http.routers.ripple-domain-secure.rule: 'Host(`editor.example.org`)'
+      traefik.http.routers.ripple-domain-secure.entrypoints: websecure
+      traefik.http.routers.ripple-domain-secure.tls: 'true'
+      traefik.http.routers.ripple-domain-secure.tls.certresolver: letsencrypt
+      traefik.http.routers.ripple-domain-secure.service: ripple-blog
+      traefik.http.routers.ripple-domain-secure.middlewares: ripple-compress,ripple-transport
+      traefik.http.routers.ripple-reader.rule: 'Host(`reader.example.org`)'
+      traefik.http.routers.ripple-reader.entrypoints: web
+      traefik.http.routers.ripple-reader.middlewares: ripple-https
+      traefik.http.routers.ripple-reader.service: ripple-blog
+      traefik.http.routers.ripple-reader-secure.rule: 'Host(`reader.example.org`)'
+      traefik.http.routers.ripple-reader-secure.entrypoints: websecure
+      traefik.http.routers.ripple-reader-secure.tls: 'true'
+      traefik.http.routers.ripple-reader-secure.tls.certresolver: letsencrypt
+      traefik.http.routers.ripple-reader-secure.service: ripple-blog
+      traefik.http.routers.ripple-reader-secure.middlewares: ripple-compress,ripple-transport
+      traefik.http.middlewares.ripple-compress.compress: 'true'
+      traefik.http.middlewares.ripple-transport.headers.customResponseHeaders.Alt-Svc: ''
+      traefik.http.services.ripple-blog.loadbalancer.server.port: '3000'
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: '3' }
+  public-music:
+    image: node:22-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402
+    container_name: ripple-public-music
+    restart: unless-stopped
+    user: '1000:1000'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 1.0
+    mem_limit: 512m
+    pids_limit: 64
+    working_dir: /app
+    command: ['node', 'server/public-music-start.mjs']
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      APP_ORIGIN: https://reader.example.org
+      TRUST_PROXY: 'true'
+      MEMBERS_FILE: /var/lib/ripple-members/members.json
+      MEMBER_ADMIN_KEY_FILE: /run/secrets/member-admin.key
+    volumes:
+      - ./app-current:/app:ro
+      - /var/lib/ripple-members:/var/lib/ripple-members:rw
+      - /var/lib/ripple-member-admin/key:/run/secrets/member-admin.key:ro
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+    networks: [dokploy-network]
+    labels:
+      traefik.enable: 'true'
+      traefik.docker.network: dokploy-network
+      traefik.http.routers.ripple-public-music.rule: 'Host(`reader.example.org`) && (PathPrefix(`/api/music/`) || PathPrefix(`/api/member/`))'
+      traefik.http.routers.ripple-public-music.priority: '100'
+      traefik.http.routers.ripple-public-music.entrypoints: websecure
+      traefik.http.routers.ripple-public-music.tls: 'true'
+      traefik.http.routers.ripple-public-music.tls.certresolver: letsencrypt
+      traefik.http.routers.ripple-public-music.service: ripple-public-music
+      traefik.http.routers.ripple-public-music.middlewares: ripple-transport
+      traefik.http.services.ripple-public-music.loadbalancer.server.port: '3000'
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: '3' }
+networks:
+  dokploy-network:
+    external: true

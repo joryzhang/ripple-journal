@@ -1,0 +1,28 @@
+.format-toolbar .text-alignment-controls {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 4px;
+  --image-align-color: var(--muted);
+  --image-align-hover: var(--soft);
+  --image-align-active: var(--green-light);
+  --image-align-active-color: var(--green);
+  --image-align-focus: var(--green);
+}
+
+.format-toolbar .text-alignment-controls button,
+.format-toolbar .text-alignment-controls button::before {
+  border-radius: 4px;
+}
+
+.text-alignment-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.text-alignment-controls button:disabled::before {
+  background: transparent;
+}
+
+.text-alignment-controls button:disabled:active {
+  transform: none;
+}
